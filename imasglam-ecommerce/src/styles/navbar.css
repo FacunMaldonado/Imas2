@@ -1,0 +1,151 @@
+/* Contenedor principal */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.nav__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* permite centrar el medio */
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logo izquierda */
+.nav__left {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.nav__logo {
+  height: 28px;
+  width: auto;
+}
+
+/* Centro: enlaces centrados */
+.nav__center {
+  display: flex;
+  justify-content: center; /* clave para centrar */
+}
+.nav__links {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  padding: 0;
+  margin: 0;
+}
+.nav__links li button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: #222;
+  padding: 6px 2px;
+  border-radius: 6px;
+}
+.nav__links li button:hover {
+  background: #f3f3f3;
+}
+
+/* Derecha: carrito + hamburguesa */
+.nav__right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  width: 36px;
+  border: 1px solid #e7e7e7;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: #f7f7f7;
+}
+
+/* badge del carrito */
+.nav__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e91e63;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Hamburguesa: visible solo en pantallas chicas */
+.nav__burger {
+  display: none;
+}
+
+/* Menú móvil desplegable */
+.nav__mobile {
+  display: none;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 220ms ease;
+  border-bottom: 1px solid transparent;
+}
+.nav__mobile.is-open {
+  display: block;
+  max-height: 220px;
+  border-bottom: 1px solid #eee;
+}
+.nav__mobile button {
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  background: #fff;
+  border: none;
+  border-top: 1px solid #f1f1f1;
+  font-size: 15px;
+  cursor: pointer;
+}
+.nav__mobile button:hover {
+  background: #fafafa;
+}
+
+/* =========================
+   Breakpoints
+   ========================= */
+@media (max-width: 991px) {
+  /* En mobile: ocultamos los links centrados y mostramos la hamburguesa.
+     El carrito y la hamburguesa quedan uno al lado del otro. */
+  .nav__center {
+    display: none;
+  }
+  .nav__inner {
+    grid-template-columns: auto 1fr auto; /* logo | espacio | iconos */
+  }
+  .nav__burger {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 992px) {
+  /* En desktop: no mostramos el menú móvil */
+  .nav__mobile {
+    display: none !important;
+  }
+}
