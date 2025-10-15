@@ -1,0 +1,206 @@
+/* src/styles/index.css */
+
+/* Scope general para evitar fugas de estilos globales */
+.imasglam-root {
+  --c-text: #121212;
+  --c-muted: #6b7280;
+  --c-bg: #ffffff;
+  --c-bg-alt: #f6f7f9;
+  --c-primary: #e91e63;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(0,0,0,.08);
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+.imasglam-root .wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.imasglam-root .section {
+  padding: 40px 0;
+}
+
+.imasglam-root .section-alt {
+  background: var(--c-bg-alt);
+}
+
+.imasglam-root .section-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  letter-spacing: -0.2px;
+}
+
+.imasglam-root .section-desc {
+  color: var(--c-muted);
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+/* Botón primario */
+.imasglam-root .btn-primary {
+  display: inline-block;
+  padding: 10px 16px;
+  background: var(--c-primary);
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  border: none;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, opacity .15s ease;
+  cursor: pointer;
+}
+.imasglam-root .btn-primary:hover { transform: translateY(-1px); opacity: .95; }
+
+/* HERO */
+.imasglam-root .hero {
+  background: linear-gradient(180deg, rgba(233,30,99,.06), transparent);
+  padding: 24px 0 12px;
+}
+.imasglam-root .hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+  align-items: center;
+}
+.imasglam-root .hero-copy h1 {
+  font-size: 40px;
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+.imasglam-root .hero-copy p {
+  margin: 0 0 14px;
+  color: var(--c-muted);
+}
+.imasglam-root .hero-media img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 860px) {
+  .imasglam-root .hero-inner { grid-template-columns: 1fr; }
+}
+
+/* CATEGORIES */
+.imasglam-root .grid-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+.imasglam-root .category-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transform: translateZ(0);
+}
+.imasglam-root .category-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+.imasglam-root .category-card span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+/* SHOP GRID */
+.imasglam-root .grid-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* ABOUT */
+.imasglam-root .about-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.imasglam-root .about-list li {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+
+/* CONTACT */
+.imasglam-root .contact-form {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+}
+.imasglam-root .contact-form .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.imasglam-root .contact-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.imasglam-root .contact-form input,
+.imasglam-root .contact-form textarea {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+  font: inherit;
+  background: #fff;
+}
+.imasglam-root .contact-form input:focus,
+.imasglam-root .contact-form textarea:focus {
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(233,30,99,.15);
+}
+@media (max-width: 720px) {
+  .imasglam-root .contact-form .row { grid-template-columns: 1fr; }
+}
+
+/* FOOTER */
+.imasglam-root .footer {
+  background: #0f0f12;
+  color: #e5e7eb;
+  margin-top: 24px;
+}
+.imasglam-root .footer-inner {
+  padding: 24px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.imasglam-root .footer-nav {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.imasglam-root .footer-nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 14px;
+  opacity: .9;
+}
+.imasglam-root .footer-nav a:hover { opacity: 1; text-decoration: underline; }
+
+/* Scroll suave para anchors del Navbar */
+html { scroll-behavior: smooth; }
